@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-900: #060a14;
+  --color-surface-800: #0b0f1a;
+  --color-surface-700: #111827;
+  --color-card-600: #1a1f2e;
+  --color-card-500: #202738;
+  --color-elevated-400: #242b3d;
+  --color-border-600: #1e2538;
+  --color-border-500: #2a3349;
+  --color-text-primary: #e8edf5;
+  --color-text-secondary: #8892a8;
+  --color-text-tertiary: #5c6478;
+  --color-accent-primary: #00d4aa;
+  --color-accent-primary-hover: #00e6ba;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
+  --color-accent-primary-dim: rgba(0, 212, 170, 0.12);
+  --color-accent-blue-dim: rgba(59, 130, 246, 0.12);
+  --color-accent-purple-dim: rgba(139, 92, 246, 0.12);
+  --color-accent-amber-dim: rgba(245, 158, 11, 0.12);
+  --color-accent-rose-dim: rgba(244, 63, 94, 0.12);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--color-deep-900);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-600);
+  border-radius: 2px;
+}
