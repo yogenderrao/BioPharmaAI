@@ -191,8 +191,23 @@ function ExportButton({ label, icon, primary }: { label: string; icon: string; p
 export function ReportGenerator() {
   const { reportId } = useParams<{ reportId: string }>()
   const loadReport = useReportStore((s) => s.loadReport)
+  const fetchFromBackend = useReportStore((s) => s.fetchFromBackend)
   const storeSections = useReportStore((s) => s.sections)
   const workspaceContext = useReportStore((s) => s.workspaceContext)
+  const [backendLoading, setBackendLoading] = useState(false)
+
+  useEffect(() => {
+    if (!reportId) return
+    loadReport(reportId)
+    if (storeSections.length === 0 && !backendLoading) {
+      setBackendLoading(true)
+      fetchFromBackend(reportId).catch(() => {
+        // backend unavailable — hardcoded fallback
+      }).finally(() => {
+        setBackendLoading(false)
+      })
+    }
+  }, [reportId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const sections: SectionDef[] = useMemo(() => {
     if (storeSections.length > 0) {
@@ -221,10 +236,6 @@ export function ReportGenerator() {
   const [activeSectionId, setActiveSectionId] = useState(sections[0]?.id ?? 'exec-summary')
   const [editorText, setEditorText] = useState(sectionContent[activeSectionId]?.text ?? '')
   const [showSuggestions, setShowSuggestions] = useState(true)
-
-  useEffect(() => {
-    if (reportId) loadReport(reportId)
-  }, [reportId, loadReport])
 
   useEffect(() => {
     const storeSec = storeSections.find((s) => s.id === activeSectionId)

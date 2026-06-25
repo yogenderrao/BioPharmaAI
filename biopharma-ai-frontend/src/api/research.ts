@@ -137,3 +137,46 @@ export async function answerQuestion(
   }
   return res.json()
 }
+
+export interface ReportSectionOut {
+  id: string
+  section_number: string
+  title: string
+  content: string
+  status: string
+  ai_generated: boolean
+  word_count: number
+  figures: string[]
+  citations: string[]
+}
+
+export interface ReportGenerateResponse {
+  report_id: string
+  session_id: string
+  title: string
+  status: string
+  progress: number
+  sections: ReportSectionOut[]
+}
+
+export async function generateReport(sessionId: string): Promise<ReportGenerateResponse> {
+  const res = await fetch(`${API_BASE}/report/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_id: sessionId }),
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }))
+    throw new Error(err.detail ?? `generateReport failed: ${res.status}`)
+  }
+  return res.json()
+}
+
+export async function fetchReport(reportId: string): Promise<ReportGenerateResponse> {
+  const res = await fetch(`${API_BASE}/report/${encodeURIComponent(reportId)}`)
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }))
+    throw new Error(err.detail ?? `fetchReport failed: ${res.status}`)
+  }
+  return res.json()
+}
