@@ -272,7 +272,7 @@ def _generate_drug_candidate(top: WorkspaceTargetRanking, seed: int) -> Workspac
     return WorkspaceDrugCandidate(
         name=top.name,
         formula=f"C{_pseudo(11, seed, 20, 36)}H{_pseudo(12, seed, 20, 40)}"
-                f"{_choice('FN', 'ClN', 'N', 'FNO', seed)}{_pseudo(13, seed, 2, 6)}O{_pseudo(14, seed, 1, 4)}",
+                f"{_choice(['FN', 'ClN', 'N', 'FNO'], seed)}{_pseudo(13, seed, 2, 6)}O{_pseudo(14, seed, 1, 4)}",
         properties=properties,
         drug_likeness=_pseudo(15, seed, 65, 95),
         tags=tags,

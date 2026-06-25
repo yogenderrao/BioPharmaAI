@@ -244,11 +244,14 @@ export function ResearchSession() {
   }
 
   const handleConfirm = () => {
-    advanceStage('Confirmed', ['confirmed'], 'review_context', 'Confirmed')
+    addMessages([{ id: crypto.randomUUID(), role: 'user', text: 'Confirmed' }])
+    setAccumulatedAnswers((prev) => ({ ...prev, review_context: 'Confirmed' }))
+    setStage(4)
+    if (sessionId) updateSessionStatus(sessionId, 'completed')
   }
 
   const handleGenerate = () => {
-    navigate(`/workspace/${sessionId}`)
+    navigate(`/workspace/${backendSessionId}`)
   }
 
   // ── Derive current options from API data ───────────────────────────
